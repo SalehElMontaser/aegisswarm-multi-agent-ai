@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisSwarm AI | Autonomous Multi-Agent Engineering Verifier</title>
+  <style>
+    :root {
+      --bg: #0b101e;
+      --card: #131b2e;
+      --border: #233152;
+      --cyan: #00e5ff;
+      --amber: #ffb300;
+      --green: #00e676;
+      --text: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1220px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
+    .badge { background: rgba(0, 229, 255, 0.12); color: var(--cyan); border: 1px solid var(--cyan); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+    .controls { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    select, input { flex: 1; min-width: 260px; background: #080c17; color: var(--text); border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 14px; }
+    button { background: linear-gradient(135deg, #00e5ff, #0077ff); color: #050811; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    button:hover { opacity: 0.92; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+    .agent-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; position: relative; }
+    .agent-card h3 { margin-top: 0; font-size: 16px; display: flex; justify-content: space-between; }
+    .status-pill { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: #1e293b; }
+    .log-box { background: #070b14; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-family: Consolas, monospace; font-size: 12.5px; min-height: 170px; white-space: pre-wrap; color: #94a3b8; }
+    .bus-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .metrics { display: flex; gap: 24px; margin-top: 12px; }
+    .metric { background: #080c17; border: 1px solid var(--border); padding: 12px 18px; border-radius: 8px; flex: 1; text-align: center; }
+    .metric .val { font-size: 26px; font-weight: 800; color: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 style="margin:0; font-size:24px;">⚡ AegisSwarm AI: Multi-Agent Engineering Orchestrator</h1>
+        <p style="margin:4px 0 0; color:#94a3b8; font-size:14px;">Autonomous 3-Agent Closed-Loop Specification, Formal Verification & Self-Healing System</p>
+      </div>
+      <span class="badge">Zyrelyx Global AI Hackathon Live Demo</span>
+    </header>
+
+    <div class="controls">
+      <select id="scenarioSelect">
+        <option value="rtos">Scenario 1: Hard-Real-Time 8ms LiDAR-to-Haptic RTOS Pipeline (ISO/IEC Safety)</option>
+        <option value="solar">Scenario 2: Off-Grid Solar Ultrasonic Water Purification Cavitation Controller</option>
+        <option value="cloud">Scenario 3: Zero-Drift Enterprise CI/CD Release Compliance Gate</option>
+      </select>
+      <input type="text" id="customGoal" placeholder="Or enter custom engineering constraint (e.g., Target WCET <= 8.0ms, Max Power <= 1.8W)..." />
+      <button onclick="runMultiAgentSwarm()">▶ Launch 3-Agent Autonomous Loop</button>
+    </div>
+
+    <div class="grid">
+      <div class="agent-card" id="card1">
+        <h3><span>1. Planner & DAG Agent</span> <span class="status-pill" id="st1">READY</span></h3>
+        <div class="log-box" id="log1">Waiting for engineering objective...</div>
+      </div>
+      <div class="agent-card" id="card2">
+        <h3><span>2. Formal Verifier Critic</span> <span class="status-pill" id="st2">STANDBY</span></h3>
+        <div class="log-box" id="log2">Waiting for Agent 1 DAG specification payload...</div>
+      </div>
+      <div class="agent-card" id="card3">
+        <h3><span>3. Self-Healing Remediator</span> <span class="status-pill" id="st3">STANDBY</span></h3>
+        <div class="log-box" id="log3">Waiting for Agent 2 adversarial critique vector...</div>
+      </div>
+    </div>
+
+    <div class="bus-panel">
+      <h3 style="margin-top:0;">📡 Inter-Agent JSON Message Bus & Convergence Telemetry</h3>
+      <div class="log-box" id="busLog" style="min-height:120px; color:#38bdf8;">[SYSTEM] Multi-Agent Message Bus Initialized. 3 Specialized Agents Registered.</div>
+      <div class="metrics">
+        <div class="metric"><div>Convergence Score</div><div class="val" id="mScore">100%</div></div>
+        <div class="metric"><div>Autonomous Repair Cycles</div><div class="val" id="mCycles" style="color:var(--cyan);">2 Epochs</div></div>
+        <div class="metric"><div>Verified Latency / Margin</div><div class="val" id="mLatency">6.56 ms</div></div>
+        <div class="metric"><div>Safety Gate Status</div><div class="val" id="mGate">VERIFIED</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/agents/orchestrator.js"></script>
+</body>
+</html>
